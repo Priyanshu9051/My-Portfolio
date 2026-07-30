@@ -41,7 +41,7 @@
             </a>
 
             <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu"
-                aria-controls="nav-links" aria-expanded="false">
+                aria-controls="nav-menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -497,7 +497,7 @@
 
 
     <!-- ================= JAVASCRIPT ================= -->
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script> -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
 
@@ -516,7 +516,7 @@
                     loop: true
                 });
 
-                new Typed("#about-type", {
+                new Typed("#about-typee", {
                     strings: [
                         "I'm Priyanshu Sagar — a passionate developer who loves building responsive web applications, solving problems with DSA, and turning ideas into reality through code."
                     ],
@@ -527,47 +527,35 @@
             }
 
 
+          
             /* Mobile navigation */
+
             const navToggle = document.getElementById("nav-toggle");
             const navMenu = document.getElementById("nav-menu");
             const navLinks = document.querySelectorAll(".nav-link");
 
-            function closeMenu() {
-                navMenu.classList.remove("open");
-                navToggle.classList.remove("active");
-                navToggle.setAttribute("aria-expanded", "false");
-                navToggle.setAttribute("aria-label", "Open navigation menu");
-                document.body.classList.remove("menu-open");
+            if (navToggle && navMenu) {
+
+                navToggle.onclick = function () {
+
+                    navMenu.classList.toggle("open");
+                    navToggle.classList.toggle("active");
+
+                    const isOpen = navMenu.classList.contains("open");
+
+                    navToggle.setAttribute(
+                        "aria-expanded",
+                        isOpen ? "true" : "false"
+                    );
+
+                    navToggle.setAttribute(
+                        "aria-label",
+                        isOpen
+                            ? "Close navigation menu"
+                            : "Open navigation menu"
+                    );
+                };
             }
-
-            navToggle.addEventListener("click", () => {
-                const isOpen = navMenu.classList.toggle("open");
-
-                navToggle.classList.toggle("active", isOpen);
-                navToggle.setAttribute("aria-expanded", String(isOpen));
-                navToggle.setAttribute(
-                    "aria-label",
-                    isOpen ? "Close navigation menu" : "Open navigation menu"
-                );
-
-                document.body.classList.toggle("menu-open", isOpen);
-            });
-
-            navLinks.forEach(link => {
-                link.addEventListener("click", closeMenu);
-            });
-
-            document.addEventListener("click", event => {
-                if (
-                    window.innerWidth <= 900 &&
-                    navMenu.classList.contains("open") &&
-                    !navMenu.contains(event.target) &&
-                    !navToggle.contains(event.target)
-                ) {
-                    closeMenu();
-                }
-            });
-
 
             /* Active navigation link */
             const sections = document.querySelectorAll("main section[id]");
@@ -670,8 +658,8 @@
                 retina_detect: true
             });
         }
-
-
+     
+      
     </script>
 
 </body>
